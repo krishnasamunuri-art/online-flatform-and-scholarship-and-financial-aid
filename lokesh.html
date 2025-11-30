@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KL University Scholarship Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+        }
+        .header {
+            background: #b3133b;
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .sub-header {
+            text-align: center;
+            font-size: 14px;
+            color: #fce4ec;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 20px 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 { margin-bottom: 10px; color: #333; }
+        label {
+            display: block;
+            margin: 8px 0 4px;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        button {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            background: #b3133b;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button.secondary {
+            background: #555;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            margin-left: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        th {
+            background: #f5f5f5;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    KL UNIVERSITY SCHOLARSHIP PORTAL
+    <div class="sub-header">Student Scholarships & Financial Aid Tracking</div>
+</div>
+
+<div class="container">
+
+    <!-- LOGIN SECTION -->
+    <div id="loginSection">
+        <h2>Student Login</h2>
+        <p style="font-size:13px;color:#555;margin-bottom:8px;">
+            Please enter your Student ID and password to view your scholarship details.
+        </p>
+        <form id="loginForm">
+            <label for="studentId">Student ID</label>
+            <input type="text" id="studentId" required>
+
+            <label for="studentPass">Password</label>
+            <input type="password" id="studentPass" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" class="hidden">
+        <div class="top-bar">
+            <div>
+                <h2>Scholarship Dashboard</h2>
+                <div id="studentName" style="font-size:13px;color:#555;"></div>
+            </div>
+            <button class="secondary" id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- CARD 1: BASIC INFO -->
+        <div class="card">
+            <h3>Student Scholarship Summary</h3>
+            <p><b>Student ID:</b> <span id="infoId"></span></p>
+            <p><b>Name:</b> <span id="infoName"></span></p>
+            <p><b>Program:</b> B.Tech – CSE</p>
+            <p><b>Academic Year:</b> 2024–2025</p>
+        </div>
+
+        <!-- CARD 2: CURRENT SCHOLARSHIPS -->
+        <div class="card">
+            <h3>Current Scholarships</h3>
+
+            <p><b>1. Merit Scholarship</b> <span class="tag">Active</span></p>
+            <ul style="margin-left:18px; margin-top:4px;">
+                <li>Scholarship ID: <b>MS-2024-015</b></li>
+                <li>Type: Tuition Fee Waiver</li>
+                <li>Amount: <b>₹ 40,000</b> per year</li>
+                <li>Eligibility: 90% and above in Intermediate</li>
+                <li>Status: Approved & credited to fee account</li>
+            </ul>
+
+            <br>
+
+            <p><b>2. KL Need-Based Assistance</b> <span class="tag">Under Review</span></p>
+            <ul style="margin-left:18px; margin-top:4px;">
+                <li>Scholarship ID: <b>NB-2024-072</b></li>
+                <li>Type: Partial Fee Support</li>
+                <li>Amount: <b>₹ 15,000</b> (one-time)</li>
+                <li>Documents: Income certificate, Bonafide submitted</li>
+                <li>Status: Application verified, waiting for approval</li>
+            </ul>
+        </div>
+
+        <!-- CARD 3: PAYMENT HISTORY -->
+        <div class="card">
+            <h3>Scholarship Disbursement History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction Date</th>
+                        <th>Scholarship</th>
+                        <th>Amount (₹)</th>
+                        <th>Mode</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10-08-2024</td>
+                        <td>Merit Scholarship – Sem 1</td>
+                        <td>20,000</td>
+                        <td>Adjusted in Tuition Fee</td>
+                        <td>Completed</td>
+                    </tr>
+                    <tr>
+                        <td>05-01-2025</td>
+                        <td>Merit Scholarship – Sem 2</td>
+                        <td>20,000</td>
+                        <td>Adjusted in Tuition Fee</td>
+                        <td>Completed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- CARD 4: REMARKS -->
+        <div class="card">
+            <h3>Remarks & Next Steps</h3>
+            <ul style="margin-left:18px; margin-top:4px;">
+                <li>Maintain CGPA above <b>8.0</b> to continue the Merit Scholarship.</li>
+                <li>Need-based assistance will be confirmed after finance committee approval.</li>
+                <li>For any corrections, contact the Scholarship Cell.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Fixed demo credentials
+    const validId = "12345678";
+    const validPass = "KLU@1234";
+
+    // Sample student name
+    const studentFullName = "Dhana Siva Manikanta";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginSection = document.getElementById("loginSection");
+    const dashboard = document.getElementById("dashboard");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const id = document.getElementById("studentId").value.trim();
+        const pass = document.getElementById("studentPass").value;
+
+        if (id === validId && pass === validPass) {
+            // Show dashboard
+            loginSection.classList.add("hidden");
+            dashboard.classList.remove("hidden");
+
+            // Fill info
+            document.getElementById("infoId").textContent = id;
+            document.getElementById("infoName").textContent = studentFullName;
+            document.getElementById("studentName").textContent =
+                "Logged in as: " + studentFullName + " (" + id + ")";
+        } else {
+            alert("Invalid Student ID or Password");
+        }
+    });
+
+    logoutBtn.addEventListener("click", function () {
+        dashboard.classList.add("hidden");
+        loginSection.classList.remove("hidden");
+        loginForm.reset();
+    });
+</script>
+
+</body>
+</html>
